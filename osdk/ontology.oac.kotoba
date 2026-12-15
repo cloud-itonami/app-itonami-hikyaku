@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hikyaku
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hikyakushusetsu.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hikyaku")
+  (:iri-base "https://itonami.cloud/ns/hikyaku-shusetsu#")
+
+  (class :hikyaku-shusetsu/HikyakuJob
+    (:extends [:kotoba/Resource])
+    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
+    (:primary-key :hikyaku-shusetsu/jobId)
+    (:required [:hikyaku-shusetsu/jobId :hikyaku-shusetsu/principalDid :hikyaku-shusetsu/consentScope :hikyaku-shusetsu/currentState :hikyaku-shusetsu/envelopeId])
+    (:invariant "G2: Any request containing :draft, :amend, :sign, :seal, :file-as-agent, or :advise must be rejected. G3: :delegable? is always false — the")
+    (:meaning "Enforces the G1–G8 governor rules that define the boundary between messenger logistics and prohibited legal representation."))
+
+  (class :hikyaku-shusetsu/ShusetsuStep
+    (:extends [:kotoba/Resource])
+    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
+    (:primary-key :hikyaku-shusetsu/stepId)
+    (:required [:hikyaku-shusetsu/stepId :hikyaku-shusetsu/stepKind :hikyaku-shusetsu/evidenceHash :hikyaku-shusetsu/evidenceCaptured :hikyaku-shusetsu/completedAt :hikyaku-shusetsu/orderIndex :hikyaku-shusetsu/jobId])
+    (:invariant "A ShusetsuStep cannot be marked completed unless evidenceHash is non-null and evidenceCaptured is true. No step is finished without evidence")
+    (:meaning "Ensures that every step in the messenger workflow has captured evidence before it can transition to a completed state."))
+
+  (class :hikyaku-shusetsu/Shuuryouin
+    (:extends [:kotoba/Resource])
+    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
+    (:primary-key :hikyaku-shusetsu/stampId)
+    (:required [:hikyaku-shusetsu/stampId :hikyaku-shusetsu/denomination :hikyaku-shusetsu/purchasedAt :hikyaku-shusetsu/affixedToDocumentId :hikyaku-shusetsu/cancelledByPrincipal :hikyaku-shusetsu/stepId])
+    (:invariant "The messenger never cancels a revenue stamp. If requiresPrincipalCancellation is true, the messenger must not affix the stamp — the principa")
+    (:meaning "Distinguishes between stamps the messenger may affix (revenue stamps for the receiving office) and stamps the principal must personally canc"))
+
+  (class :hikyaku-shusetsu/HoukaiBukuro
+    (:extends [:kotoba/Resource])
+    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
+    (:primary-key :hikyaku-shusetsu/envelopeId)
+    (:required [:hikyaku-shusetsu/envelopeId :hikyaku-shusetsu/preSealPhotoHash :hikyaku-shusetsu/postSealPhotoHash :hikyaku-shusetsu/sealedAt :hikyaku-shusetsu/dispatchTrackingNumber])
+    (:invariant "Both preSealPhotoHash and postSealPhotoHash must be present before the envelope can be dispatched. A missing hash invalidates the envelope.")
+    (:meaning "Guarantees chain-of-custody for sealed envelopes through photo-hash evidence before and after sealing."))
+
+  (class :hikyaku-shusetsu/ShusetsuBunsho
+    (:extends [:kotoba/Resource])
+    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
+    (:primary-key :hikyaku-shusetsu/documentId)
+    (:required [:hikyaku-shusetsu/documentId :hikyaku-shusetsu/documentType :hikyaku-shusetsu/requiresStamp :hikyaku-shusetsu/requiresPrincipalCancellation :hikyaku-shusetsu/delegable :hikyaku-shusetsu/envelopeId])
+    (:invariant "The hikyaku layer only executes physical acts (buy, affix, seal, dispatch, retain receipt). It never creates, modifies, or signs documents —")
+    (:meaning "Bridges the kotoba-lang/shomen interim (繋ぎ) specification into concrete procedural steps, translating delegability decisions into physical l"))
+
+  (class :hikyaku-shusetsu/ShoukyoShoumei
+    (:extends [:kotoba/Resource])
+    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
+    (:primary-key :hikyaku-shusetsu/receiptId)
+    (:required [:hikyaku-shusetsu/receiptId :hikyaku-shusetsu/receiptHash :hikyaku-shusetsu/receivedAt :hikyaku-shusetsu/deliveryConfirmed :hikyaku-shusetsu/jobId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A receipt or proof of delivery retained by the messenger as evidence that the document was successfully dispatched and received."))
+
+  (relation :hikyaku-shusetsu/jobContainsStep
+    (:from :hikyaku-shusetsu/HikyakuJob)
+    (:to :hikyaku-shusetsu/ShusetsuStep)
+    (:foreign-key :hikyaku-shusetsu/jobId))
+
+  (relation :hikyaku-shusetsu/stepUsesStamp
+    (:from :hikyaku-shusetsu/ShusetsuStep)
+    (:to :hikyaku-shusetsu/Shuuryouin)
+    (:foreign-key :hikyaku-shusetsu/stepId))
+
+  (relation :hikyaku-shusetsu/envelopeContainsDocument
+    (:from :hikyaku-shusetsu/HoukaiBukuro)
+    (:to :hikyaku-shusetsu/ShusetsuBunsho)
+    (:foreign-key :hikyaku-shusetsu/envelopeId))
+
+  (relation :hikyaku-shusetsu/jobProducesReceipt
+    (:from :hikyaku-shusetsu/HikyakuJob)
+    (:to :hikyaku-shusetsu/ShoukyoShoumei)
+    (:foreign-key :hikyaku-shusetsu/jobId))
+
+  (relation :hikyaku-shusetsu/envelopeDispatchedViaJob
+    (:from :hikyaku-shusetsu/HoukaiBukuro)
+    (:to :hikyaku-shusetsu/HikyakuJob)
+    (:foreign-key :hikyaku-shusetsu/envelopeId))
+
+  (action :hikyaku-shusetsu/init-hikyaku-job
+    (:target :hikyaku-shusetsu/HikyakuJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initialize a new messenger job with a principal's DID and signed consent scope. Transitions the job to the 'init' state."))
+
+  (action :hikyaku-shusetsu/capture-step-evidence
+    (:target :hikyaku-shusetsu/ShusetsuStep)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the evidence hash for a step. A step cannot be completed without evidence — this is the core invariant of the state machine."))
+
+  (action :hikyaku-shusetsu/purchase-revenue-stamp
+    (:target :hikyaku-shusetsu/Shuuryouin)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the purchase of a revenue stamp (収入印紙) at the designated counter. The messenger buys but never cancels."))
+
+  (action :hikyaku-shusetsu/seal-and-dispatch-envelope
+    (:target :hikyaku-shusetsu/HoukaiBukuro)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seal the envelope containing the principal's documents, capture pre- and post-seal photo hashes, and dispatch via tracked mail."))
+
+  (action :hikyaku-shusetsu/reject-illegible-request
+    (:target :hikyaku-shusetsu/HikyakuJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reject a job request that contains prohibited operations (:draft, :amend, :sign, :seal, :file-as-agent, :advise) per governor rule G2."))
+
+)
