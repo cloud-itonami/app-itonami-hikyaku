@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hikyaku-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHikyaku",
+  "ontologySha256": "708d1ee75caa91b87d2746dd5669636776004bd727145e54edb2420af3096ac6",
+  "ontologyMetadataSha256": "7ca1712299a8b738d0cb1aaaaaaf0a4ae48086b84d2bf7c0779d43b4cf4fc004",
+  "sdkTreeSha256": "a0b059021d60682845abc7b37b1c644722d1aced6817a93c4dc677116d08432a",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "de8f6553dad8a9445ffdd69732609cd98cac9423e297f8b110a5eeed644b5571"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "56d88506d97af1b2e3cc290199258ed56ae291ddbe5efa8dd76c46f1f26a6e69"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d81602eb7e8c2bf74568a0ff0394fe35519cc266c3687d75d64ecd084bf1a808"
+    },
+    {
+      "path": "sdk/ontology/actions/captureStepEvidence.ts",
+      "sha256": "82723beab058220dd577bad58e8167b8d23d2f7725745fb943385b1fe4d78edf"
+    },
+    {
+      "path": "sdk/ontology/actions/initHikyakuJob.ts",
+      "sha256": "9da5444862f960d6d016a27b919badef97913333381bf6bf08c9905661e9773a"
+    },
+    {
+      "path": "sdk/ontology/actions/purchaseRevenueStamp.ts",
+      "sha256": "bd539a5a5b5c07f67c28e01abf53399b5bbeebeea2287811fc5afd1f9411b720"
+    },
+    {
+      "path": "sdk/ontology/actions/rejectIllegibleRequest.ts",
+      "sha256": "2295981bc13a2440dabdbf24cbe60202292c20ef9745a58f807100a4c6b03856"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAndDispatchEnvelope.ts",
+      "sha256": "f96971b5da48b00dfc7f65ef8a35f585fbf51b263f99345a8c4080ce722cca79"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0b6aa151d943e15b79974b3a2c14d1bbfc5fe648ff90ddecab25b8c0954258cd"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8e7b247f1523b57f8b2abe3223f3609a802d1bf7e00b4837466406d4d3d44bb5"
+    },
+    {
+      "path": "sdk/ontology/objects/HikyakuJob.ts",
+      "sha256": "d9fac0eda5407a000eabf210e28f2bb1640be9b6787883b3e53efc3813558787"
+    },
+    {
+      "path": "sdk/ontology/objects/HoukaiBukuro.ts",
+      "sha256": "4f453db9101cacbeed5cd9df11a385f2b996c2c0df68180f21dcbe7bcf445f3e"
+    },
+    {
+      "path": "sdk/ontology/objects/ShoukyoShoumei.ts",
+      "sha256": "c18d9e1b8a45e4d49a4b62bff710b17d28b9fb30c6b652b2d964a62d4c7eec20"
+    },
+    {
+      "path": "sdk/ontology/objects/ShusetsuBunsho.ts",
+      "sha256": "f5b748c88e57537d85f9141dc0210d83e418c549ae8b0c970101a41bda73a392"
+    },
+    {
+      "path": "sdk/ontology/objects/ShusetsuStep.ts",
+      "sha256": "9d5c4160664fc8341a60eaf4010a38519bcf202603607c4833ba9fa666d5b8fa"
+    },
+    {
+      "path": "sdk/ontology/objects/Shuuryouin.ts",
+      "sha256": "540179389b9e1ffa9cc2b94a37f5ae816242b01665160146eaa2ce0cd52ce848"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
