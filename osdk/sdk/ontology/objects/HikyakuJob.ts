@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShusetsuStep } from './ShusetsuStep.js';
-import type { ShoukyoShoumei } from './ShoukyoShoumei.js';
-import type { HoukaiBukuro } from './HoukaiBukuro.js';
+import type { Shuuryouin } from './Shuuryouin.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +20,26 @@ import type {
 
 export namespace HikyakuJob {
   export type PropertyKeys =
-    | 'consentScope'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
-    | 'currentState'
     | 'egressPermitted'
-    | 'envelopeId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobId'
+    | 'jobStatus'
+    | 'ontologyVerificationState'
     | 'principalDid'
+    | 'procedureType'
+    | 'repositoryAnchorId'
+    | 'totalFeeYen'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dispatchedEnvelope: $SingleLinkAccessor<HoukaiBukuro>;
-    readonly receipts: ShoukyoShoumei.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly completionSeals: Shuuryouin.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly steps: ShusetsuStep.ObjectSet;
   }
 
@@ -41,9 +47,15 @@ export namespace HikyakuJob {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentScope'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentScope: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -53,21 +65,15 @@ export namespace HikyakuJob {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentState'
-     */
-    readonly currentState: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EnvelopeId'
+     *   display name: 'EntityId'
      */
-    readonly envelopeId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,15 +89,39 @@ export namespace HikyakuJob {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'JobStatus'
      */
-    readonly jobId: $PropType['string'];
+    readonly jobStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PrincipalDid'
      */
     readonly principalDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProcedureType'
+     */
+    readonly procedureType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalFeeYen'
+     */
+    readonly totalFeeYen: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -125,16 +155,16 @@ export interface HikyakuJob extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HikyakuJob';
-  primaryKeyApiName: 'jobId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HikyakuJob.ObjectSet;
     props: HikyakuJob.Props;
     linksType: HikyakuJob.Links;
     strictProps: HikyakuJob.StrictProps;
-    requiredProps: 'jobId';
+    requiredProps: 'entityId';
     apiName: 'HikyakuJob';
-    description: "A single messenger engagement that chains together document logistics steps under a principal's consent, governed by the G1–G8 governor rules.";
+    description: 'A messenger job representing a single legal procedure execution from stamp purchase through dispatch, governed by the step state machine.';
     displayName: 'Hikyaku Job';
     icon: {
       type: 'blueprint';
@@ -143,26 +173,33 @@ export interface HikyakuJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatchedEnvelope: $ObjectMetadata.Link<HoukaiBukuro, false>;
-      receipts: $ObjectMetadata.Link<ShoukyoShoumei, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      completionSeals: $ObjectMetadata.Link<Shuuryouin, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       steps: $ObjectMetadata.Link<ShusetsuStep, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'jobId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentScope'
+       *   display name: 'CanonicalTargetId'
        */
-      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,21 +209,15 @@ export interface HikyakuJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentState'
-       */
-      currentState: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EnvelopeId'
+       *   display name: 'EntityId'
        */
-      envelopeId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,15 +233,39 @@ export interface HikyakuJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'JobStatus'
        */
-      jobId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      jobStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PrincipalDid'
        */
       principalDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProcedureType'
+       */
+      procedureType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalFeeYen'
+       */
+      totalFeeYen: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,7 +281,7 @@ export interface HikyakuJob extends $ObjectTypeDefinition {
     };
     rid: 'ri.HikyakuJob';
     status: 'ACTIVE';
-    titleProperty: 'jobId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -236,7 +291,7 @@ export const HikyakuJob = {
   type: 'object',
   apiName: 'HikyakuJob',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'jobId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HikyakuJob',

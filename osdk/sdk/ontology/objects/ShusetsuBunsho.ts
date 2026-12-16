@@ -1,6 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ShusetsuStep } from './ShusetsuStep.js';
+import type { ShoukyoShoumei } from './ShoukyoShoumei.js';
 import type { HoukaiBukuro } from './HoukaiBukuro.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,42 +19,42 @@ import type {
 
 export namespace ShusetsuBunsho {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'delegable'
-    | 'documentId'
     | 'documentType'
     | 'egressPermitted'
-    | 'envelopeId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'requiresPrincipalCancellation'
-    | 'requiresStamp'
+    | 'ontologyVerificationState'
+    | 'originalSealed'
+    | 'postSealHash'
+    | 'preSealHash'
+    | 'repositoryAnchorId'
+    | 'stampAmountYen'
+    | 'stampRequired'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingEnvelope: $SingleLinkAccessor<HoukaiBukuro>;
+    readonly affixedStamps: ShoukyoShoumei.ObjectSet;
+    readonly envelopes: HoukaiBukuro.ObjectSet;
+    readonly sourceStep: $SingleLinkAccessor<ShusetsuStep>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Delegable'
-     */
-    readonly delegable: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DocumentId'
-     */
-    readonly documentId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,9 +70,9 @@ export namespace ShusetsuBunsho {
     /**
      *   property status: active
      *
-     *   display name: 'EnvelopeId'
+     *   display name: 'EntityId'
      */
-    readonly envelopeId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +88,45 @@ export namespace ShusetsuBunsho {
     /**
      *   property status: active
      *
-     *   display name: 'RequiresPrincipalCancellation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiresPrincipalCancellation: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresStamp'
+     *   display name: 'OriginalSealed'
      */
-    readonly requiresStamp: $PropType['boolean'] | undefined;
+    readonly originalSealed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostSealHash'
+     */
+    readonly postSealHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PreSealHash'
+     */
+    readonly preSealHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StampAmountYen'
+     */
+    readonly stampAmountYen: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StampRequired'
+     */
+    readonly stampRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +160,17 @@ export interface ShusetsuBunsho extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShusetsuBunsho';
-  primaryKeyApiName: 'documentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShusetsuBunsho.ObjectSet;
     props: ShusetsuBunsho.Props;
     linksType: ShusetsuBunsho.Links;
     strictProps: ShusetsuBunsho.StrictProps;
-    requiredProps: 'documentId';
+    requiredProps: 'entityId';
     apiName: 'ShusetsuBunsho';
-    description: 'A physical document belonging to the principal that the messenger transports. The messenger never drafts, amends, signs, or seals this document.';
-    displayName: 'Shusetsu Bunsho (Document)';
+    description: 'A legal document (bunsho) that the hikyaku is responsible for handling — purchasing stamps for, sealing, and dispatching, but never drafting, amending, or signing.';
+    displayName: 'Shusetsu Bunsho';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +178,32 @@ export interface ShusetsuBunsho extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingEnvelope: $ObjectMetadata.Link<HoukaiBukuro, false>;
+      affixedStamps: $ObjectMetadata.Link<ShoukyoShoumei, true>;
+      envelopes: $ObjectMetadata.Link<HoukaiBukuro, true>;
+      sourceStep: $ObjectMetadata.Link<ShusetsuStep, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'documentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Delegable'
-       */
-      delegable: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DocumentId'
-       */
-      documentId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +219,9 @@ export interface ShusetsuBunsho extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnvelopeId'
+       *   display name: 'EntityId'
        */
-      envelopeId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +237,45 @@ export interface ShusetsuBunsho extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequiresPrincipalCancellation'
+       *   display name: 'OntologyVerificationState'
        */
-      requiresPrincipalCancellation: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresStamp'
+       *   display name: 'OriginalSealed'
        */
-      requiresStamp: $PropertyDef<'boolean', 'nullable', 'single'>;
+      originalSealed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostSealHash'
+       */
+      postSealHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PreSealHash'
+       */
+      preSealHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StampAmountYen'
+       */
+      stampAmountYen: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StampRequired'
+       */
+      stampRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +291,7 @@ export interface ShusetsuBunsho extends $ObjectTypeDefinition {
     };
     rid: 'ri.ShusetsuBunsho';
     status: 'ACTIVE';
-    titleProperty: 'documentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +301,7 @@ export const ShusetsuBunsho = {
   type: 'object',
   apiName: 'ShusetsuBunsho',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'documentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShusetsuBunsho',

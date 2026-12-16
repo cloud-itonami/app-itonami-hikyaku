@@ -6,111 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-hikyaku")
   (:iri-base "https://itonami.cloud/ns/hikyaku-shusetsu#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :hikyaku-shusetsu/HikyakuJob
     (:extends [:kotoba/Resource])
-    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
-    (:primary-key :hikyaku-shusetsu/jobId)
-    (:required [:hikyaku-shusetsu/jobId :hikyaku-shusetsu/principalDid :hikyaku-shusetsu/consentScope :hikyaku-shusetsu/currentState :hikyaku-shusetsu/envelopeId])
-    (:invariant "G2: Any request containing :draft, :amend, :sign, :seal, :file-as-agent, or :advise must be rejected. G3: :delegable? is always false — the")
-    (:meaning "Enforces the G1–G8 governor rules that define the boundary between messenger logistics and prohibited legal representation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hikyaku-shusetsu/entityId)
+    (:required [:hikyaku-shusetsu/entityId :hikyaku-shusetsu/jobStatus :hikyaku-shusetsu/principalDid :hikyaku-shusetsu/procedureType :hikyaku-shusetsu/completedAt :hikyaku-shusetsu/totalFeeYen])
+    (:invariant "A hikyaku job may only contain factual actions (purchase, affix, seal, dispatch, receipt-preservation); any request containing :draft, :amen")
+    (:meaning "Enforces the eight governor invariants (G1-G8) that define the boundary between messenger actions and prohibited legal practice."))
 
   (class :hikyaku-shusetsu/ShusetsuStep
     (:extends [:kotoba/Resource])
-    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
-    (:primary-key :hikyaku-shusetsu/stepId)
-    (:required [:hikyaku-shusetsu/stepId :hikyaku-shusetsu/stepKind :hikyaku-shusetsu/evidenceHash :hikyaku-shusetsu/evidenceCaptured :hikyaku-shusetsu/completedAt :hikyaku-shusetsu/orderIndex :hikyaku-shusetsu/jobId])
-    (:invariant "A ShusetsuStep cannot be marked completed unless evidenceHash is non-null and evidenceCaptured is true. No step is finished without evidence")
-    (:meaning "Ensures that every step in the messenger workflow has captured evidence before it can transition to a completed state."))
-
-  (class :hikyaku-shusetsu/Shuuryouin
-    (:extends [:kotoba/Resource])
-    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
-    (:primary-key :hikyaku-shusetsu/stampId)
-    (:required [:hikyaku-shusetsu/stampId :hikyaku-shusetsu/denomination :hikyaku-shusetsu/purchasedAt :hikyaku-shusetsu/affixedToDocumentId :hikyaku-shusetsu/cancelledByPrincipal :hikyaku-shusetsu/stepId])
-    (:invariant "The messenger never cancels a revenue stamp. If requiresPrincipalCancellation is true, the messenger must not affix the stamp — the principa")
-    (:meaning "Distinguishes between stamps the messenger may affix (revenue stamps for the receiving office) and stamps the principal must personally canc"))
-
-  (class :hikyaku-shusetsu/HoukaiBukuro
-    (:extends [:kotoba/Resource])
-    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
-    (:primary-key :hikyaku-shusetsu/envelopeId)
-    (:required [:hikyaku-shusetsu/envelopeId :hikyaku-shusetsu/preSealPhotoHash :hikyaku-shusetsu/postSealPhotoHash :hikyaku-shusetsu/sealedAt :hikyaku-shusetsu/dispatchTrackingNumber])
-    (:invariant "Both preSealPhotoHash and postSealPhotoHash must be present before the envelope can be dispatched. A missing hash invalidates the envelope.")
-    (:meaning "Guarantees chain-of-custody for sealed envelopes through photo-hash evidence before and after sealing."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hikyaku-shusetsu/entityId)
+    (:required [:hikyaku-shusetsu/entityId :hikyaku-shusetsu/stepIndex :hikyaku-shusetsu/stepAction :hikyaku-shusetsu/stepStatus :hikyaku-shusetsu/evidenceHash :hikyaku-shusetsu/startedAt :hikyaku-shusetsu/completedAt])
+    (:invariant "A ShusetsuStep cannot transition to completed status unless its evidenceHash property is non-null and its stepStatus has passed through evid")
+    (:meaning "Guarantees that no step in the state machine is considered complete without captured evidence."))
 
   (class :hikyaku-shusetsu/ShusetsuBunsho
     (:extends [:kotoba/Resource])
-    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
-    (:primary-key :hikyaku-shusetsu/documentId)
-    (:required [:hikyaku-shusetsu/documentId :hikyaku-shusetsu/documentType :hikyaku-shusetsu/requiresStamp :hikyaku-shusetsu/requiresPrincipalCancellation :hikyaku-shusetsu/delegable :hikyaku-shusetsu/envelopeId])
-    (:invariant "The hikyaku layer only executes physical acts (buy, affix, seal, dispatch, retain receipt). It never creates, modifies, or signs documents —")
-    (:meaning "Bridges the kotoba-lang/shomen interim (繋ぎ) specification into concrete procedural steps, translating delegability decisions into physical l"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hikyaku-shusetsu/entityId)
+    (:required [:hikyaku-shusetsu/entityId :hikyaku-shusetsu/documentType :hikyaku-shusetsu/stampRequired :hikyaku-shusetsu/stampAmountYen :hikyaku-shusetsu/originalSealed :hikyaku-shusetsu/preSealHash :hikyaku-shusetsu/postSealHash])
+    (:invariant "The cancelledByPrincipal property on ShoukyoShoumei must never be set to true by any hikyaku action; only principal-initiated operations may")
+    (:meaning "Enforces that the hikyaku never cancels a revenue stamp; only the principal may cancel stamps on taxable documents."))
 
   (class :hikyaku-shusetsu/ShoukyoShoumei
     (:extends [:kotoba/Resource])
-    (:implements [:hikyaku-shusetsu/DomainGovernedArtifact])
-    (:primary-key :hikyaku-shusetsu/receiptId)
-    (:required [:hikyaku-shusetsu/receiptId :hikyaku-shusetsu/receiptHash :hikyaku-shusetsu/receivedAt :hikyaku-shusetsu/deliveryConfirmed :hikyaku-shusetsu/jobId])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hikyaku-shusetsu/entityId)
+    (:required [:hikyaku-shusetsu/entityId :hikyaku-shusetsu/stampSerial :hikyaku-shusetsu/stampAmountYen :hikyaku-shusetsu/purchasedAt :hikyaku-shusetsu/affixedToDocument :hikyaku-shusetsu/cancelledByPrincipal])
+    (:invariant "A HoukaiBukuro must have both preSealHash and postSealHash recorded on its contained ShusetsuBunsho, and the sealHash must be derivable from")
+    (:meaning "Maintains the integrity chain from pre-seal to post-seal document state through hash binding."))
+
+  (class :hikyaku-shusetsu/HoukaiBukuro
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hikyaku-shusetsu/entityId)
+    (:required [:hikyaku-shusetsu/entityId :hikyaku-shusetsu/sealHash :hikyaku-shusetsu/sealedAt :hikyaku-shusetsu/dispatchedAt :hikyaku-shusetsu/trackingNumber :hikyaku-shusetsu/dispatchMethod])
+    (:invariant "Any step with stepAction in [appearance, signing, notarization] must be blocked with status 'blocked' and the job must be routed to the prin")
+    (:meaning "Implements the shomen :delegable? false check to refuse actions requiring personal appearance, signing, or notarization."))
+
+  (class :hikyaku-shusetsu/Shuuryouin
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hikyaku-shusetsu/entityId)
+    (:required [:hikyaku-shusetsu/entityId :hikyaku-shusetsu/sealDigest :hikyaku-shusetsu/sealedAt :hikyaku-shusetsu/governorId :hikyaku-shusetsu/allStepsVerified])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A receipt or proof of delivery retained by the messenger as evidence that the document was successfully dispatched and received."))
+    (:meaning "A completion seal (shuuryouin) applied by the governor to mark a job as fully executed with all evidence preserved."))
 
   (relation :hikyaku-shusetsu/jobContainsStep
     (:from :hikyaku-shusetsu/HikyakuJob)
     (:to :hikyaku-shusetsu/ShusetsuStep)
-    (:foreign-key :hikyaku-shusetsu/jobId))
+    (:foreign-key :hikyaku-shusetsu/entityId))
 
-  (relation :hikyaku-shusetsu/stepUsesStamp
+  (relation :hikyaku-shusetsu/stepTargetsDocument
     (:from :hikyaku-shusetsu/ShusetsuStep)
-    (:to :hikyaku-shusetsu/Shuuryouin)
-    (:foreign-key :hikyaku-shusetsu/stepId))
-
-  (relation :hikyaku-shusetsu/envelopeContainsDocument
-    (:from :hikyaku-shusetsu/HoukaiBukuro)
     (:to :hikyaku-shusetsu/ShusetsuBunsho)
-    (:foreign-key :hikyaku-shusetsu/envelopeId))
+    (:foreign-key :hikyaku-shusetsu/entityId))
 
-  (relation :hikyaku-shusetsu/jobProducesReceipt
-    (:from :hikyaku-shusetsu/HikyakuJob)
+  (relation :hikyaku-shusetsu/documentRequiresStamp
+    (:from :hikyaku-shusetsu/ShusetsuBunsho)
     (:to :hikyaku-shusetsu/ShoukyoShoumei)
-    (:foreign-key :hikyaku-shusetsu/jobId))
+    (:foreign-key :hikyaku-shusetsu/entityId))
 
-  (relation :hikyaku-shusetsu/envelopeDispatchedViaJob
-    (:from :hikyaku-shusetsu/HoukaiBukuro)
-    (:to :hikyaku-shusetsu/HikyakuJob)
-    (:foreign-key :hikyaku-shusetsu/envelopeId))
+  (relation :hikyaku-shusetsu/documentSealedInEnvelope
+    (:from :hikyaku-shusetsu/ShusetsuBunsho)
+    (:to :hikyaku-shusetsu/HoukaiBukuro)
+    (:foreign-key :hikyaku-shusetsu/entityId))
+
+  (relation :hikyaku-shusetsu/jobSealedByCompletion
+    (:from :hikyaku-shusetsu/HikyakuJob)
+    (:to :hikyaku-shusetsu/Shuuryouin)
+    (:foreign-key :hikyaku-shusetsu/entityId))
+
+  (cross-relation :hikyaku-shusetsu/hikyakuShusetsuToRepositoryAnchor
+    (:from :hikyaku-shusetsu/HikyakuJob)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :hikyaku-shusetsu/repositoryAnchorId))
+
+  (cross-relation :hikyaku-shusetsu/hikyakuShusetsuToCanonicalParent
+    (:from :hikyaku-shusetsu/HikyakuJob)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :hikyaku-shusetsu/canonicalTargetId))
 
   (action :hikyaku-shusetsu/init-hikyaku-job
     (:target :hikyaku-shusetsu/HikyakuJob)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initialize a new messenger job with a principal's DID and signed consent scope. Transitions the job to the 'init' state."))
+    (:meaning "Creates a new hikyaku job for a legal procedure, validating that the request does not include drafting, amending, signing, or agent-filing actions (G2 boundary)."))
 
   (action :hikyaku-shusetsu/capture-step-evidence
     (:target :hikyaku-shusetsu/ShusetsuStep)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record the evidence hash for a step. A step cannot be completed without evidence — this is the core invariant of the state machine."))
+    (:meaning "Records evidence (photo hash, receipt, timestamp) for a step; a step cannot transition to completed without evidence being captured."))
 
   (action :hikyaku-shusetsu/purchase-revenue-stamp
-    (:target :hikyaku-shusetsu/Shuuryouin)
+    (:target :hikyaku-shusetsu/ShoukyoShoumei)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record the purchase of a revenue stamp (収入印紙) at the designated counter. The messenger buys but never cancels."))
+    (:meaning "Purchases a revenue stamp of the required denomination for a document; the hikyaku affixes but never cancels the stamp."))
 
   (action :hikyaku-shusetsu/seal-and-dispatch-envelope
     (:target :hikyaku-shusetsu/HoukaiBukuro)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Seal the envelope containing the principal's documents, capture pre- and post-seal photo hashes, and dispatch via tracked mail."))
+    (:meaning "Seals the envelope containing documents, records pre- and post-seal hashes, and dispatches via traceable postal service."))
 
   (action :hikyaku-shusetsu/reject-illegible-request
     (:target :hikyaku-shusetsu/HikyakuJob)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Reject a job request that contains prohibited operations (:draft, :amend, :sign, :seal, :file-as-agent, :advise) per governor rule G2."))
+    (:meaning "Rejects a job request that contains illegible or non-delegable actions per G3 (appearance, signing, notarization) or G4 (electronic-now procedure guidance)."))
+
+  (action :hikyaku-shusetsu/apply-completion-seal
+    (:target :hikyaku-shusetsu/Shuuryouin)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies the governor's completion seal to a job, verifying that all steps have evidence and the job has reached terminal state."))
 
 )

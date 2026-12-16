@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace captureStepEvidence {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -29,16 +35,16 @@ export namespace captureStepEvidence {
       nullable: false;
       type: 'boolean';
     };
-    evidenceCaptured: {
-      displayName: 'EvidenceCaptured';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
     evidenceHash: {
       displayName: 'EvidenceHash';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     executionMode: {
@@ -53,26 +59,38 @@ export namespace captureStepEvidence {
       nullable: false;
       type: 'string';
     };
-    jobId: {
-      displayName: 'JobId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    orderIndex: {
-      displayName: 'OrderIndex';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    stepId: {
-      displayName: 'StepId';
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    stepAction: {
+      displayName: 'StepAction';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    stepKind: {
-      displayName: 'StepKind';
+    stepIndex: {
+      displayName: 'StepIndex';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    stepStatus: {
+      displayName: 'StepStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +110,36 @@ export namespace captureStepEvidence {
   };
 
   /**
-   * Record the evidence hash for a step. A step cannot be completed without evidence — this is the core invariant of the state machine.
+   * Records evidence (photo hash, receipt, timestamp) for a step; a step cannot transition to completed without evidence being captured.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly evidenceCaptured: ActionParam.PrimitiveType<'boolean'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly evidenceHash: ActionParam.PrimitiveType<'string'>;
+    readonly evidenceHash?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jobId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly orderIndex?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stepId: ActionParam.PrimitiveType<'string'>;
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly stepKind: ActionParam.PrimitiveType<'string'>;
+    readonly stepAction: ActionParam.PrimitiveType<'string'>;
+
+    readonly stepIndex: ActionParam.PrimitiveType<'integer'>;
+
+    readonly stepStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace captureStepEvidence {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record the evidence hash for a step. A step cannot be completed without evidence — this is the core invariant of the state machine.
+     * Records evidence (photo hash, receipt, timestamp) for a step; a step cannot transition to completed without evidence being captured.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: captureStepEvidence.Params,
@@ -140,30 +164,33 @@ export namespace captureStepEvidence {
 }
 
 /**
- * Record the evidence hash for a step. A step cannot be completed without evidence — this is the core invariant of the state machine.
+ * Records evidence (photo hash, receipt, timestamp) for a step; a step cannot transition to completed without evidence being captured.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} evidenceCaptured
- * @param {ActionParam.PrimitiveType<"string">} evidenceHash
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} [evidenceHash]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [jobId]
- * @param {ActionParam.PrimitiveType<"integer">} [orderIndex]
- * @param {ActionParam.PrimitiveType<"string">} stepId
- * @param {ActionParam.PrimitiveType<"string">} stepKind
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"string">} stepAction
+ * @param {ActionParam.PrimitiveType<"integer">} stepIndex
+ * @param {ActionParam.PrimitiveType<"string">} stepStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface captureStepEvidence extends ActionDefinition<captureStepEvidence.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'captureStepEvidence';
-    description: 'Record the evidence hash for a step. A step cannot be completed without evidence — this is the core invariant of the state machine.';
+    description: 'Records evidence (photo hash, receipt, timestamp) for a step; a step cannot transition to completed without evidence being captured.';
     displayName: 'Capture Step Evidence';
     modifiedEntities: {
       ShusetsuStep: {

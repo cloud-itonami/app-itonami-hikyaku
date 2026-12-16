@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HikyakuJob } from './HikyakuJob.js';
-import type { Shuuryouin } from './Shuuryouin.js';
+import type { ShusetsuBunsho } from './ShusetsuBunsho.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +18,35 @@ import type {
 
 export namespace ShusetsuStep {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
-    | 'evidenceCaptured'
+    | 'entityId'
     | 'evidenceHash'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobId'
-    | 'orderIndex'
-    | 'stepId'
-    | 'stepKind'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'startedAt'
+    | 'stepAction'
+    | 'stepIndex'
+    | 'stepStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly parentJob: $SingleLinkAccessor<HikyakuJob>;
-    readonly stampsUsed: Shuuryouin.ObjectSet;
+    readonly targetDocuments: ShusetsuBunsho.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,9 +68,9 @@ export namespace ShusetsuStep {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceCaptured'
+     *   display name: 'EntityId'
      */
-    readonly evidenceCaptured: $PropType['boolean'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +92,39 @@ export namespace ShusetsuStep {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderIndex'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderIndex: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StepId'
+     *   display name: 'StartedAt'
      */
-    readonly stepId: $PropType['string'];
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StepKind'
+     *   display name: 'StepAction'
      */
-    readonly stepKind: $PropType['string'] | undefined;
+    readonly stepAction: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StepIndex'
+     */
+    readonly stepIndex: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StepStatus'
+     */
+    readonly stepStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +158,16 @@ export interface ShusetsuStep extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShusetsuStep';
-  primaryKeyApiName: 'stepId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShusetsuStep.ObjectSet;
     props: ShusetsuStep.Props;
     linksType: ShusetsuStep.Links;
     strictProps: ShusetsuStep.StrictProps;
-    requiredProps: 'stepId';
+    requiredProps: 'entityId';
     apiName: 'ShusetsuStep';
-    description: 'A single step in the messenger workflow (buy stamp, affix, seal, dispatch, retain receipt). Each step requires evidence before it can be marked complete.';
+    description: 'A single step in the hikyaku procedure state machine; no step is considered complete without captured evidence.';
     displayName: 'Shusetsu Step';
     icon: {
       type: 'blueprint';
@@ -155,19 +176,25 @@ export interface ShusetsuStep extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentJob: $ObjectMetadata.Link<HikyakuJob, false>;
-      stampsUsed: $ObjectMetadata.Link<Shuuryouin, true>;
+      targetDocuments: $ObjectMetadata.Link<ShusetsuBunsho, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'stepId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +216,9 @@ export interface ShusetsuStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceCaptured'
+       *   display name: 'EntityId'
        */
-      evidenceCaptured: $PropertyDef<'boolean', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +240,39 @@ export interface ShusetsuStep extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OntologyVerificationState'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderIndex'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StepId'
+       *   display name: 'StartedAt'
        */
-      stepId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StepKind'
+       *   display name: 'StepAction'
        */
-      stepKind: $PropertyDef<'string', 'nullable', 'single'>;
+      stepAction: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StepIndex'
+       */
+      stepIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StepStatus'
+       */
+      stepStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +288,7 @@ export interface ShusetsuStep extends $ObjectTypeDefinition {
     };
     rid: 'ri.ShusetsuStep';
     status: 'ACTIVE';
-    titleProperty: 'stepId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +298,7 @@ export const ShusetsuStep = {
   type: 'object',
   apiName: 'ShusetsuStep',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'stepId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShusetsuStep',

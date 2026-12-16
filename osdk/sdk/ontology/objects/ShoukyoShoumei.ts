@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HikyakuJob } from './HikyakuJob.js';
+import type { ShusetsuBunsho } from './ShusetsuBunsho.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,45 @@ import type {
 
 export namespace ShoukyoShoumei {
   export type PropertyKeys =
+    | 'affixedToDocument'
+    | 'cancelledByPrincipal'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deliveryConfirmed'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobId'
-    | 'receiptHash'
-    | 'receiptId'
-    | 'receivedAt'
+    | 'ontologyVerificationState'
+    | 'purchasedAt'
+    | 'repositoryAnchorId'
+    | 'stampAmountYen'
+    | 'stampSerial'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producingJob: $SingleLinkAccessor<HikyakuJob>;
+    readonly requiredByDocument: $SingleLinkAccessor<ShusetsuBunsho>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AffixedToDocument'
+     */
+    readonly affixedToDocument: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CancelledByPrincipal'
+     */
+    readonly cancelledByPrincipal: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,15 +65,15 @@ export namespace ShoukyoShoumei {
     /**
      *   property status: active
      *
-     *   display name: 'DeliveryConfirmed'
-     */
-    readonly deliveryConfirmed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,27 +89,33 @@ export namespace ShoukyoShoumei {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptHash'
+     *   display name: 'PurchasedAt'
      */
-    readonly receiptHash: $PropType['string'] | undefined;
+    readonly purchasedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly receiptId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceivedAt'
+     *   display name: 'StampAmountYen'
      */
-    readonly receivedAt: $PropType['timestamp'] | undefined;
+    readonly stampAmountYen: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StampSerial'
+     */
+    readonly stampSerial: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +149,17 @@ export interface ShoukyoShoumei extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ShoukyoShoumei';
-  primaryKeyApiName: 'receiptId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ShoukyoShoumei.ObjectSet;
     props: ShoukyoShoumei.Props;
     linksType: ShoukyoShoumei.Links;
     strictProps: ShoukyoShoumei.StrictProps;
-    requiredProps: 'receiptId';
+    requiredProps: 'entityId';
     apiName: 'ShoukyoShoumei';
-    description: 'A receipt or proof of delivery retained by the messenger as evidence that the document was successfully dispatched and received.';
-    displayName: 'Shoukyo Shoumei (Receipt Proof)';
+    description: 'A revenue stamp (shoukyo shoumei) purchased by the hikyaku for affixing to documents; the hikyaku never cancels the stamp itself.';
+    displayName: 'Shoukyo Shoumei';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +167,36 @@ export interface ShoukyoShoumei extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producingJob: $ObjectMetadata.Link<HikyakuJob, false>;
+      requiredByDocument: $ObjectMetadata.Link<ShusetsuBunsho, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'receiptId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AffixedToDocument'
+       */
+      affixedToDocument: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CancelledByPrincipal'
+       */
+      cancelledByPrincipal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,15 +206,15 @@ export interface ShoukyoShoumei extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeliveryConfirmed'
-       */
-      deliveryConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +230,33 @@ export interface ShoukyoShoumei extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OntologyVerificationState'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptHash'
+       *   display name: 'PurchasedAt'
        */
-      receiptHash: $PropertyDef<'string', 'nullable', 'single'>;
+      purchasedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptId'
+       *   display name: 'RepositoryAnchorId'
        */
-      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceivedAt'
+       *   display name: 'StampAmountYen'
        */
-      receivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      stampAmountYen: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StampSerial'
+       */
+      stampSerial: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface ShoukyoShoumei extends $ObjectTypeDefinition {
     };
     rid: 'ri.ShoukyoShoumei';
     status: 'ACTIVE';
-    titleProperty: 'receiptId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const ShoukyoShoumei = {
   type: 'object',
   apiName: 'ShoukyoShoumei',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'receiptId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ShoukyoShoumei',

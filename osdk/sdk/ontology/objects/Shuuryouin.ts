@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ShusetsuStep } from './ShusetsuStep.js';
+import type { HikyakuJob } from './HikyakuJob.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,38 @@ import type {
 
 export namespace Shuuryouin {
   export type PropertyKeys =
-    | 'affixedToDocumentId'
-    | 'cancelledByPrincipal'
+    | 'allStepsVerified'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'denomination'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'purchasedAt'
-    | 'stampId'
-    | 'stepId'
+    | 'governorId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sealDigest'
+    | 'sealedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly consumingStep: $SingleLinkAccessor<ShusetsuStep>;
+    readonly sealedJob: $SingleLinkAccessor<HikyakuJob>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffixedToDocumentId'
+     *   display name: 'AllStepsVerified'
      */
-    readonly affixedToDocumentId: $PropType['string'] | undefined;
+    readonly allStepsVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CancelledByPrincipal'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cancelledByPrincipal: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,15 @@ export namespace Shuuryouin {
     /**
      *   property status: active
      *
-     *   display name: 'Denomination'
-     */
-    readonly denomination: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace Shuuryouin {
     /**
      *   property status: active
      *
-     *   display name: 'PurchasedAt'
+     *   display name: 'GovernorId'
      */
-    readonly purchasedAt: $PropType['timestamp'] | undefined;
+    readonly governorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StampId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly stampId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StepId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stepId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SealDigest'
+     */
+    readonly sealDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SealedAt'
+     */
+    readonly sealedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +142,17 @@ export interface Shuuryouin extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Shuuryouin';
-  primaryKeyApiName: 'stampId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Shuuryouin.ObjectSet;
     props: Shuuryouin.Props;
     linksType: Shuuryouin.Links;
     strictProps: Shuuryouin.StrictProps;
-    requiredProps: 'stampId';
+    requiredProps: 'entityId';
     apiName: 'Shuuryouin';
-    description: 'A revenue stamp (収入印紙) purchased by the messenger for affixing to taxable documents. The messenger never cancels the stamp.';
-    displayName: 'Shuuryouin (Revenue Stamp)';
+    description: 'A completion seal (shuuryouin) applied by the governor to mark a job as fully executed with all evidence preserved.';
+    displayName: 'Shuuryouin';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface Shuuryouin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consumingStep: $ObjectMetadata.Link<ShusetsuStep, false>;
+      sealedJob: $ObjectMetadata.Link<HikyakuJob, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'stampId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AffixedToDocumentId'
+       *   display name: 'AllStepsVerified'
        */
-      affixedToDocumentId: $PropertyDef<'string', 'nullable', 'single'>;
+      allStepsVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CancelledByPrincipal'
+       *   display name: 'CanonicalTargetId'
        */
-      cancelledByPrincipal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface Shuuryouin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Denomination'
-       */
-      denomination: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface Shuuryouin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PurchasedAt'
+       *   display name: 'GovernorId'
        */
-      purchasedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      governorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StampId'
+       *   display name: 'OntologyVerificationState'
        */
-      stampId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StepId'
+       *   display name: 'RepositoryAnchorId'
        */
-      stepId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SealDigest'
+       */
+      sealDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SealedAt'
+       */
+      sealedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface Shuuryouin extends $ObjectTypeDefinition {
     };
     rid: 'ri.Shuuryouin';
     status: 'ACTIVE';
-    titleProperty: 'stampId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const Shuuryouin = {
   type: 'object',
   apiName: 'Shuuryouin',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'stampId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Shuuryouin',

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShusetsuBunsho } from './ShusetsuBunsho.js';
-import type { HikyakuJob } from './HikyakuJob.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +17,33 @@ import type {
 
 export namespace HoukaiBukuro {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dispatchTrackingNumber'
+    | 'dispatchedAt'
+    | 'dispatchMethod'
     | 'egressPermitted'
-    | 'envelopeId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'postSealPhotoHash'
-    | 'preSealPhotoHash'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sealedAt'
+    | 'sealHash'
+    | 'trackingNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dispatchJobs: HikyakuJob.ObjectSet;
-    readonly documents: ShusetsuBunsho.ObjectSet;
+    readonly containedDocuments: $SingleLinkAccessor<ShusetsuBunsho>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +53,15 @@ export namespace HoukaiBukuro {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchTrackingNumber'
+     *   display name: 'DispatchedAt'
      */
-    readonly dispatchTrackingNumber: $PropType['string'] | undefined;
+    readonly dispatchedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DispatchMethod'
+     */
+    readonly dispatchMethod: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +71,9 @@ export namespace HoukaiBukuro {
     /**
      *   property status: active
      *
-     *   display name: 'EnvelopeId'
+     *   display name: 'EntityId'
      */
-    readonly envelopeId: $PropType['string'];
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,21 +89,33 @@ export namespace HoukaiBukuro {
     /**
      *   property status: active
      *
-     *   display name: 'PostSealPhotoHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly postSealPhotoHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreSealPhotoHash'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly preSealPhotoHash: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SealedAt'
      */
     readonly sealedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SealHash'
+     */
+    readonly sealHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrackingNumber'
+     */
+    readonly trackingNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,17 +149,17 @@ export interface HoukaiBukuro extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HoukaiBukuro';
-  primaryKeyApiName: 'envelopeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HoukaiBukuro.ObjectSet;
     props: HoukaiBukuro.Props;
     linksType: HoukaiBukuro.Links;
     strictProps: HoukaiBukuro.StrictProps;
-    requiredProps: 'envelopeId';
+    requiredProps: 'entityId';
     apiName: 'HoukaiBukuro';
-    description: "A sealed envelope containing the principal's documents, with photo-hash evidence captured before and after sealing.";
-    displayName: 'Houkai Bukuro (Sealed Envelope)';
+    description: 'A sealed envelope (houkai buukuro) containing documents prepared for dispatch by the hikyaku.';
+    displayName: 'Houkai Bukuro';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,19 +167,24 @@ export interface HoukaiBukuro extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatchJobs: $ObjectMetadata.Link<HikyakuJob, true>;
-      documents: $ObjectMetadata.Link<ShusetsuBunsho, true>;
+      containedDocuments: $ObjectMetadata.Link<ShusetsuBunsho, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'envelopeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,9 +194,15 @@ export interface HoukaiBukuro extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchTrackingNumber'
+       *   display name: 'DispatchedAt'
        */
-      dispatchTrackingNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DispatchMethod'
+       */
+      dispatchMethod: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,9 +212,9 @@ export interface HoukaiBukuro extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnvelopeId'
+       *   display name: 'EntityId'
        */
-      envelopeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +230,33 @@ export interface HoukaiBukuro extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PostSealPhotoHash'
+       *   display name: 'OntologyVerificationState'
        */
-      postSealPhotoHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreSealPhotoHash'
+       *   display name: 'RepositoryAnchorId'
        */
-      preSealPhotoHash: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SealedAt'
        */
       sealedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SealHash'
+       */
+      sealHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrackingNumber'
+       */
+      trackingNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,7 +272,7 @@ export interface HoukaiBukuro extends $ObjectTypeDefinition {
     };
     rid: 'ri.HoukaiBukuro';
     status: 'ACTIVE';
-    titleProperty: 'envelopeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -233,7 +282,7 @@ export const HoukaiBukuro = {
   type: 'object',
   apiName: 'HoukaiBukuro',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'envelopeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HoukaiBukuro',
