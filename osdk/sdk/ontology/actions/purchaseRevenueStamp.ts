@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace purchaseRevenueStamp {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    affixedToDocumentId: {
-      displayName: 'AffixedToDocumentId';
+    affixedToDocument: {
+      displayName: 'AffixedToDocument';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'boolean';
     };
     cancelledByPrincipal: {
       displayName: 'CancelledByPrincipal';
@@ -23,23 +23,29 @@ export namespace purchaseRevenueStamp {
       nullable: true;
       type: 'boolean';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    denomination: {
-      displayName: 'Denomination';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,22 +59,34 @@ export namespace purchaseRevenueStamp {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     purchasedAt: {
       displayName: 'PurchasedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    stampId: {
-      displayName: 'StampId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    stepId: {
-      displayName: 'StepId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    stampAmountYen: {
+      displayName: 'StampAmountYen';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    stampSerial: {
+      displayName: 'StampSerial';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +104,34 @@ export namespace purchaseRevenueStamp {
   };
 
   /**
-   * Record the purchase of a revenue stamp (収入印紙) at the designated counter. The messenger buys but never cancels.
+   * Purchases a revenue stamp of the required denomination for a document; the hikyaku affixes but never cancels the stamp.
    */
   export interface Params {
-    readonly affixedToDocumentId: ActionParam.PrimitiveType<'string'>;
+    readonly affixedToDocument?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly cancelledByPrincipal?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly denomination: ActionParam.PrimitiveType<'integer'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly purchasedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly stampId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stepId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly stampAmountYen: ActionParam.PrimitiveType<'double'>;
+
+    readonly stampSerial: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace purchaseRevenueStamp {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record the purchase of a revenue stamp (収入印紙) at the designated counter. The messenger buys but never cancels.
+     * Purchases a revenue stamp of the required denomination for a document; the hikyaku affixes but never cancels the stamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: purchaseRevenueStamp.Params,
@@ -132,32 +156,35 @@ export namespace purchaseRevenueStamp {
 }
 
 /**
- * Record the purchase of a revenue stamp (収入印紙) at the designated counter. The messenger buys but never cancels.
+ * Purchases a revenue stamp of the required denomination for a document; the hikyaku affixes but never cancels the stamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} affixedToDocumentId
+ * @param {ActionParam.PrimitiveType<"boolean">} [affixedToDocument]
  * @param {ActionParam.PrimitiveType<"boolean">} [cancelledByPrincipal]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} denomination
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} purchasedAt
- * @param {ActionParam.PrimitiveType<"string">} stampId
- * @param {ActionParam.PrimitiveType<"string">} [stepId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} stampAmountYen
+ * @param {ActionParam.PrimitiveType<"string">} stampSerial
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface purchaseRevenueStamp extends ActionDefinition<purchaseRevenueStamp.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'purchaseRevenueStamp';
-    description: 'Record the purchase of a revenue stamp (収入印紙) at the designated counter. The messenger buys but never cancels.';
+    description: 'Purchases a revenue stamp of the required denomination for a document; the hikyaku affixes but never cancels the stamp.';
     displayName: 'Purchase Revenue Stamp';
     modifiedEntities: {
-      Shuuryouin: {
+      ShoukyoShoumei: {
         created: true;
         modified: false;
       };

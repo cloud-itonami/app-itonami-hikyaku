@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initHikyakuJob {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    consentScope: {
-      displayName: 'ConsentScope';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,22 +29,16 @@ export namespace initHikyakuJob {
       nullable: false;
       type: 'timestamp';
     };
-    currentState: {
-      displayName: 'CurrentState';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    envelopeId: {
-      displayName: 'EnvelopeId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     executionMode: {
@@ -53,10 +53,16 @@ export namespace initHikyakuJob {
       nullable: false;
       type: 'string';
     };
-    jobId: {
-      displayName: 'JobId';
+    jobStatus: {
+      displayName: 'JobStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     principalDid: {
@@ -64,6 +70,24 @@ export namespace initHikyakuJob {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    procedureType: {
+      displayName: 'ProcedureType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalFeeYen: {
+      displayName: 'TotalFeeYen';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +104,34 @@ export namespace initHikyakuJob {
   };
 
   /**
-   * Initialize a new messenger job with a principal's DID and signed consent scope. Transitions the job to the 'init' state.
+   * Creates a new hikyaku job for a legal procedure, validating that the request does not include drafting, amending, signing, or agent-filing actions (G2 boundary).
    */
   export interface Params {
-    readonly consentScope: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currentState: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly envelopeId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jobId: ActionParam.PrimitiveType<'string'>;
+    readonly jobStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly principalDid: ActionParam.PrimitiveType<'string'>;
+
+    readonly procedureType: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalFeeYen?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace initHikyakuJob {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initialize a new messenger job with a principal's DID and signed consent scope. Transitions the job to the 'init' state.
+     * Creates a new hikyaku job for a legal procedure, validating that the request does not include drafting, amending, signing, or agent-filing actions (G2 boundary).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initHikyakuJob.Params,
@@ -124,29 +156,33 @@ export namespace initHikyakuJob {
 }
 
 /**
- * Initialize a new messenger job with a principal's DID and signed consent scope. Transitions the job to the 'init' state.
+ * Creates a new hikyaku job for a legal procedure, validating that the request does not include drafting, amending, signing, or agent-filing actions (G2 boundary).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} consentScope
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currentState
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [envelopeId]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} jobId
+ * @param {ActionParam.PrimitiveType<"string">} jobStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} principalDid
+ * @param {ActionParam.PrimitiveType<"string">} procedureType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [totalFeeYen]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initHikyakuJob extends ActionDefinition<initHikyakuJob.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initHikyakuJob';
-    description: "Initialize a new messenger job with a principal's DID and signed consent scope. Transitions the job to the 'init' state.";
-    displayName: 'Initialize Hikyaku Job';
+    description: 'Creates a new hikyaku job for a legal procedure, validating that the request does not include drafting, amending, signing, or agent-filing actions (G2 boundary).';
+    displayName: 'Initiate Hikyaku Job';
     modifiedEntities: {
       HikyakuJob: {
         created: true;

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-hikyaku under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,24 @@ export const objHikyakuJob = defineObject({
   apiName: "HikyakuJob",
   displayName: "Hikyaku Job",
   pluralDisplayName: "Hikyaku Jobs",
-  description: "A single messenger engagement that chains together document logistics steps under a principal's consent, governed by the G1–G8 governor rules.",
-  primaryKeyPropertyApiName: "jobId",
-  titlePropertyApiName: "jobId",
+  description: "A messenger job representing a single legal procedure execution from stamp purchase through dispatch, governed by the step state machine.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    jobId: str(),
+    entityId: str(),
+    jobStatus: str(),
     principalDid: str(),
-    consentScope: str(),
-    currentState: str(),
-    envelopeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    procedureType: str(),
+    completedAt: ts(),
+    totalFeeYen: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,69 +155,25 @@ export const objShusetsuStep = defineObject({
   apiName: "ShusetsuStep",
   displayName: "Shusetsu Step",
   pluralDisplayName: "Shusetsu Steps",
-  description: "A single step in the messenger workflow (buy stamp, affix, seal, dispatch, retain receipt). Each step requires evidence before it can be marked complete.",
-  primaryKeyPropertyApiName: "stepId",
-  titlePropertyApiName: "stepId",
+  description: "A single step in the hikyaku procedure state machine; no step is considered complete without captured evidence.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    stepId: str(),
-    stepKind: str(),
+    entityId: str(),
+    stepIndex: int(),
+    stepAction: str(),
+    stepStatus: str(),
     evidenceHash: str(),
-    evidenceCaptured: bool(),
+    startedAt: ts(),
     completedAt: ts(),
-    orderIndex: int(),
-    jobId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objShuuryouin = defineObject({
-  apiName: "Shuuryouin",
-  displayName: "Shuuryouin (Revenue Stamp)",
-  pluralDisplayName: "Shuuryouin (Revenue Stamp)s",
-  description: "A revenue stamp (収入印紙) purchased by the messenger for affixing to taxable documents. The messenger never cancels the stamp.",
-  primaryKeyPropertyApiName: "stampId",
-  titlePropertyApiName: "stampId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    stampId: str(),
-    denomination: int(),
-    purchasedAt: ts(),
-    affixedToDocumentId: str(),
-    cancelledByPrincipal: bool(),
-    stepId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objHoukaiBukuro = defineObject({
-  apiName: "HoukaiBukuro",
-  displayName: "Houkai Bukuro (Sealed Envelope)",
-  pluralDisplayName: "Houkai Bukuro (Sealed Envelope)s",
-  description: "A sealed envelope containing the principal's documents, with photo-hash evidence captured before and after sealing.",
-  primaryKeyPropertyApiName: "envelopeId",
-  titlePropertyApiName: "envelopeId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    envelopeId: str(),
-    preSealPhotoHash: str(),
-    postSealPhotoHash: str(),
-    sealedAt: ts(),
-    dispatchTrackingNumber: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,23 +181,27 @@ export const objHoukaiBukuro = defineObject({
 
 export const objShusetsuBunsho = defineObject({
   apiName: "ShusetsuBunsho",
-  displayName: "Shusetsu Bunsho (Document)",
-  pluralDisplayName: "Shusetsu Bunsho (Document)s",
-  description: "A physical document belonging to the principal that the messenger transports. The messenger never drafts, amends, signs, or seals this document.",
-  primaryKeyPropertyApiName: "documentId",
-  titlePropertyApiName: "documentId",
+  displayName: "Shusetsu Bunsho",
+  pluralDisplayName: "Shusetsu Bunshos",
+  description: "A legal document (bunsho) that the hikyaku is responsible for handling — purchasing stamps for, sealing, and dispatching, but never drafting, amending, or signing.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    documentId: str(),
+    entityId: str(),
     documentType: str(),
-    requiresStamp: bool(),
-    requiresPrincipalCancellation: bool(),
-    delegable: bool(),
-    envelopeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    stampRequired: bool(),
+    stampAmountYen: dbl(),
+    originalSealed: bool(),
+    preSealHash: str(),
+    postSealHash: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -201,22 +209,79 @@ export const objShusetsuBunsho = defineObject({
 
 export const objShoukyoShoumei = defineObject({
   apiName: "ShoukyoShoumei",
-  displayName: "Shoukyo Shoumei (Receipt Proof)",
-  pluralDisplayName: "Shoukyo Shoumei (Receipt Proof)s",
-  description: "A receipt or proof of delivery retained by the messenger as evidence that the document was successfully dispatched and received.",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "receiptId",
+  displayName: "Shoukyo Shoumei",
+  pluralDisplayName: "Shoukyo Shoumeis",
+  description: "A revenue stamp (shoukyo shoumei) purchased by the hikyaku for affixing to documents; the hikyaku never cancels the stamp itself.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    receiptId: str(),
-    receiptHash: str(),
-    receivedAt: ts(),
-    deliveryConfirmed: bool(),
-    jobId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    stampSerial: str(),
+    stampAmountYen: dbl(),
+    purchasedAt: ts(),
+    affixedToDocument: bool(),
+    cancelledByPrincipal: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objHoukaiBukuro = defineObject({
+  apiName: "HoukaiBukuro",
+  displayName: "Houkai Bukuro",
+  pluralDisplayName: "Houkai Bukuros",
+  description: "A sealed envelope (houkai buukuro) containing documents prepared for dispatch by the hikyaku.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sealHash: str(),
+    sealedAt: ts(),
+    dispatchedAt: ts(),
+    trackingNumber: str(),
+    dispatchMethod: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objShuuryouin = defineObject({
+  apiName: "Shuuryouin",
+  displayName: "Shuuryouin",
+  pluralDisplayName: "Shuuryouins",
+  description: "A completion seal (shuuryouin) applied by the governor to mark a job as fully executed with all evidence preserved.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sealDigest: str(),
+    sealedAt: ts(),
+    governorId: str(),
+    allStepsVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -242,112 +307,158 @@ export const linkJobContainsStep = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "jobId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkStepUsesStamp = defineLink({
-  apiName: "stepUsesStamp",
+export const linkStepTargetsDocument = defineLink({
+  apiName: "stepTargetsDocument",
   one: {
     object: objShusetsuStep,
     metadata: {
-      apiName: "stampsUsed",
-      displayName: "stampsUsed",
-      pluralDisplayName: "stampsUsed",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objShuuryouin,
-    metadata: {
-      apiName: "consumingStep",
-      displayName: "consumingStep",
-      pluralDisplayName: "consumingStep",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "stepId",
-});
-
-export const linkEnvelopeContainsDocument = defineLink({
-  apiName: "envelopeContainsDocument",
-  one: {
-    object: objHoukaiBukuro,
-    metadata: {
-      apiName: "documents",
-      displayName: "documents",
-      pluralDisplayName: "documents",
+      apiName: "targetDocuments",
+      displayName: "targetDocuments",
+      pluralDisplayName: "targetDocuments",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objShusetsuBunsho,
     metadata: {
-      apiName: "containingEnvelope",
-      displayName: "containingEnvelope",
-      pluralDisplayName: "containingEnvelope",
+      apiName: "sourceStep",
+      displayName: "sourceStep",
+      pluralDisplayName: "sourceStep",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "envelopeId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkJobProducesReceipt = defineLink({
-  apiName: "jobProducesReceipt",
+export const linkDocumentRequiresStamp = defineLink({
+  apiName: "documentRequiresStamp",
   one: {
-    object: objHikyakuJob,
+    object: objShusetsuBunsho,
     metadata: {
-      apiName: "receipts",
-      displayName: "receipts",
-      pluralDisplayName: "receipts",
+      apiName: "affixedStamps",
+      displayName: "affixedStamps",
+      pluralDisplayName: "affixedStamps",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objShoukyoShoumei,
     metadata: {
-      apiName: "producingJob",
-      displayName: "producingJob",
-      pluralDisplayName: "producingJob",
+      apiName: "requiredByDocument",
+      displayName: "requiredByDocument",
+      pluralDisplayName: "requiredByDocument",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "jobId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkEnvelopeDispatchedViaJob = defineLink({
-  apiName: "envelopeDispatchedViaJob",
+export const linkDocumentSealedInEnvelope = defineLink({
+  apiName: "documentSealedInEnvelope",
   one: {
+    object: objShusetsuBunsho,
+    metadata: {
+      apiName: "envelopes",
+      displayName: "envelopes",
+      pluralDisplayName: "envelopes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objHoukaiBukuro,
     metadata: {
-      apiName: "dispatchJobs",
-      displayName: "dispatchJobs",
-      pluralDisplayName: "dispatchJobs",
+      apiName: "containedDocuments",
+      displayName: "containedDocuments",
+      pluralDisplayName: "containedDocuments",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkJobSealedByCompletion = defineLink({
+  apiName: "jobSealedByCompletion",
+  one: {
+    object: objHikyakuJob,
+    metadata: {
+      apiName: "completionSeals",
+      displayName: "completionSeals",
+      pluralDisplayName: "completionSeals",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShuuryouin,
+    metadata: {
+      apiName: "sealedJob",
+      displayName: "sealedJob",
+      pluralDisplayName: "sealedJob",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hikyakuShusetsuToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "hikyakuShusetsuGovernedRecords",
+      displayName: "hikyakuShusetsuGovernedRecords",
+      pluralDisplayName: "hikyakuShusetsuGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objHikyakuJob,
     metadata: {
-      apiName: "dispatchedEnvelope",
-      displayName: "dispatchedEnvelope",
-      pluralDisplayName: "dispatchedEnvelope",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "envelopeId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "hikyakuShusetsuToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hikyakuShusetsuDomainItems",
+      displayName: "hikyakuShusetsuDomainItems",
+      pluralDisplayName: "hikyakuShusetsuDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHikyakuJob,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionInitHikyakuJob = defineCreateObjectAction({
   objectType: objHikyakuJob,
   apiName: "init-hikyaku-job",
-  displayName: "Initialize Hikyaku Job",
-  description: "Initialize a new messenger job with a principal's DID and signed consent scope. Transitions the job to the 'init' state.",
+  displayName: "Initiate Hikyaku Job",
+  description: "Creates a new hikyaku job for a legal procedure, validating that the request does not include drafting, amending, signing, or agent-filing actions (G2 boundary).",
   status: "active",
   parameterConfiguration: {
-    jobId: reqStr(),
+    entityId: reqStr(),
+    jobStatus: reqStr(),
     principalDid: reqStr(),
-    consentScope: reqStr(),
-    currentState: reqStr(),
+    procedureType: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -360,13 +471,13 @@ export const actionCaptureStepEvidence = defineCreateObjectAction({
   objectType: objShusetsuStep,
   apiName: "capture-step-evidence",
   displayName: "Capture Step Evidence",
-  description: "Record the evidence hash for a step. A step cannot be completed without evidence — this is the core invariant of the state machine.",
+  description: "Records evidence (photo hash, receipt, timestamp) for a step; a step cannot transition to completed without evidence being captured.",
   status: "active",
   parameterConfiguration: {
-    stepId: reqStr(),
-    stepKind: reqStr(),
-    evidenceHash: reqStr(),
-    evidenceCaptured: reqBool(),
+    entityId: reqStr(),
+    stepIndex: reqInt(),
+    stepAction: reqStr(),
+    stepStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -376,16 +487,16 @@ export const actionCaptureStepEvidence = defineCreateObjectAction({
 });
 
 export const actionPurchaseRevenueStamp = defineCreateObjectAction({
-  objectType: objShuuryouin,
+  objectType: objShoukyoShoumei,
   apiName: "purchase-revenue-stamp",
   displayName: "Purchase Revenue Stamp",
-  description: "Record the purchase of a revenue stamp (収入印紙) at the designated counter. The messenger buys but never cancels.",
+  description: "Purchases a revenue stamp of the required denomination for a document; the hikyaku affixes but never cancels the stamp.",
   status: "active",
   parameterConfiguration: {
-    stampId: reqStr(),
-    denomination: reqInt(),
+    entityId: reqStr(),
+    stampSerial: reqStr(),
+    stampAmountYen: reqDbl(),
     purchasedAt: reqTs(),
-    affixedToDocumentId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -398,13 +509,13 @@ export const actionSealAndDispatchEnvelope = defineCreateObjectAction({
   objectType: objHoukaiBukuro,
   apiName: "seal-and-dispatch-envelope",
   displayName: "Seal and Dispatch Envelope",
-  description: "Seal the envelope containing the principal's documents, capture pre- and post-seal photo hashes, and dispatch via tracked mail.",
+  description: "Seals the envelope containing documents, records pre- and post-seal hashes, and dispatches via traceable postal service.",
   status: "active",
   parameterConfiguration: {
-    envelopeId: reqStr(),
-    preSealPhotoHash: reqStr(),
-    postSealPhotoHash: reqStr(),
+    entityId: reqStr(),
+    sealHash: reqStr(),
     sealedAt: reqTs(),
+    dispatchedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -417,13 +528,32 @@ export const actionRejectIllegibleRequest = defineCreateObjectAction({
   objectType: objHikyakuJob,
   apiName: "reject-illegible-request",
   displayName: "Reject Illegible Request",
-  description: "Reject a job request that contains prohibited operations (:draft, :amend, :sign, :seal, :file-as-agent, :advise) per governor rule G2.",
+  description: "Rejects a job request that contains illegible or non-delegable actions per G3 (appearance, signing, notarization) or G4 (electronic-now procedure guidance).",
   status: "active",
   parameterConfiguration: {
-    jobId: reqStr(),
+    entityId: reqStr(),
+    jobStatus: reqStr(),
     principalDid: reqStr(),
-    consentScope: reqStr(),
-    currentState: reqStr(),
+    procedureType: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionApplyCompletionSeal = defineCreateObjectAction({
+  objectType: objShuuryouin,
+  apiName: "apply-completion-seal",
+  displayName: "Apply Completion Seal",
+  description: "Applies the governor's completion seal to a job, verifying that all steps have evidence and the job has reached terminal state.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sealDigest: reqStr(),
+    sealedAt: reqTs(),
+    governorId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

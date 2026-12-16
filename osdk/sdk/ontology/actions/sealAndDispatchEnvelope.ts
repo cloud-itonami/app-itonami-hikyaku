@@ -11,14 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace sealAndDispatchEnvelope {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    dispatchTrackingNumber: {
-      displayName: 'DispatchTrackingNumber';
+    dispatchedAt: {
+      displayName: 'DispatchedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    dispatchMethod: {
+      displayName: 'DispatchMethod';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,8 +41,8 @@ export namespace sealAndDispatchEnvelope {
       nullable: false;
       type: 'boolean';
     };
-    envelopeId: {
-      displayName: 'EnvelopeId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,16 +59,16 @@ export namespace sealAndDispatchEnvelope {
       nullable: false;
       type: 'string';
     };
-    postSealPhotoHash: {
-      displayName: 'PostSealPhotoHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    preSealPhotoHash: {
-      displayName: 'PreSealPhotoHash';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     sealedAt: {
@@ -64,6 +76,18 @@ export namespace sealAndDispatchEnvelope {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    sealHash: {
+      displayName: 'SealHash';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    trackingNumber: {
+      displayName: 'TrackingNumber';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +104,34 @@ export namespace sealAndDispatchEnvelope {
   };
 
   /**
-   * Seal the envelope containing the principal's documents, capture pre- and post-seal photo hashes, and dispatch via tracked mail.
+   * Seals the envelope containing documents, records pre- and post-seal hashes, and dispatches via traceable postal service.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dispatchTrackingNumber?: ActionParam.PrimitiveType<'string'> | null;
+    readonly dispatchedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dispatchMethod?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly envelopeId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly postSealPhotoHash: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly preSealPhotoHash: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sealedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly sealHash: ActionParam.PrimitiveType<'string'>;
+
+    readonly trackingNumber?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace sealAndDispatchEnvelope {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Seal the envelope containing the principal's documents, capture pre- and post-seal photo hashes, and dispatch via tracked mail.
+     * Seals the envelope containing documents, records pre- and post-seal hashes, and dispatches via traceable postal service.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: sealAndDispatchEnvelope.Params,
@@ -124,28 +156,32 @@ export namespace sealAndDispatchEnvelope {
 }
 
 /**
- * Seal the envelope containing the principal's documents, capture pre- and post-seal photo hashes, and dispatch via tracked mail.
+ * Seals the envelope containing documents, records pre- and post-seal hashes, and dispatches via traceable postal service.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [dispatchTrackingNumber]
+ * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
+ * @param {ActionParam.PrimitiveType<"string">} [dispatchMethod]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} envelopeId
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} postSealPhotoHash
- * @param {ActionParam.PrimitiveType<"string">} preSealPhotoHash
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} sealedAt
+ * @param {ActionParam.PrimitiveType<"string">} sealHash
+ * @param {ActionParam.PrimitiveType<"string">} [trackingNumber]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface sealAndDispatchEnvelope extends ActionDefinition<sealAndDispatchEnvelope.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'sealAndDispatchEnvelope';
-    description: "Seal the envelope containing the principal's documents, capture pre- and post-seal photo hashes, and dispatch via tracked mail.";
+    description: 'Seals the envelope containing documents, records pre- and post-seal hashes, and dispatches via traceable postal service.';
     displayName: 'Seal and Dispatch Envelope';
     modifiedEntities: {
       HoukaiBukuro: {

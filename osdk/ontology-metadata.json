@@ -1,343 +1,9 @@
 {
   "actionTypes": {
-    "capture-step-evidence": {
-      "apiName": "capture-step-evidence",
-      "description": "Record the evidence hash for a step. A step cannot be completed without evidence — this is the core invariant of the state machine.",
-      "displayName": "Capture Step Evidence",
-      "operations": [
-        {
-          "objectTypeApiName": "ShusetsuStep",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "completedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CompletedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "evidenceCaptured": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EvidenceCaptured",
-          "required": true,
-          "typeClasses": []
-        },
-        "evidenceHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EvidenceHash",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "jobId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JobId",
-          "required": false,
-          "typeClasses": []
-        },
-        "orderIndex": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "OrderIndex",
-          "required": false,
-          "typeClasses": []
-        },
-        "stepId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StepId",
-          "required": true,
-          "typeClasses": []
-        },
-        "stepKind": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StepKind",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.capture-step-evidence",
-      "status": "ACTIVE"
-    },
-    "init-hikyaku-job": {
-      "apiName": "init-hikyaku-job",
-      "description": "Initialize a new messenger job with a principal's DID and signed consent scope. Transitions the job to the 'init' state.",
-      "displayName": "Initialize Hikyaku Job",
-      "operations": [
-        {
-          "objectTypeApiName": "HikyakuJob",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "consentScope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ConsentScope",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrentState",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "envelopeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EnvelopeId",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "jobId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JobId",
-          "required": true,
-          "typeClasses": []
-        },
-        "principalDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PrincipalDid",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.init-hikyaku-job",
-      "status": "ACTIVE"
-    },
-    "purchase-revenue-stamp": {
-      "apiName": "purchase-revenue-stamp",
-      "description": "Record the purchase of a revenue stamp (収入印紙) at the designated counter. The messenger buys but never cancels.",
-      "displayName": "Purchase Revenue Stamp",
+    "apply-completion-seal": {
+      "apiName": "apply-completion-seal",
+      "description": "Applies the governor's completion seal to a job, verifying that all steps have evidence and the job has reached terminal state.",
+      "displayName": "Apply Completion Seal",
       "operations": [
         {
           "objectTypeApiName": "Shuuryouin",
@@ -345,21 +11,21 @@
         }
       ],
       "parameters": {
-        "affixedToDocumentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AffixedToDocumentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "cancelledByPrincipal": {
+        "allStepsVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "CancelledByPrincipal",
+          "displayName": "AllStepsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -372,21 +38,21 @@
           "required": true,
           "typeClasses": []
         },
-        "denomination": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Denomination",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -452,337 +118,39 @@
             }
           }
         },
-        "purchasedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PurchasedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "stampId": {
+        "governorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StampId",
+          "displayName": "GovernorId",
           "required": true,
           "typeClasses": []
         },
-        "stepId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StepId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "updatedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
+        "sealDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.purchase-revenue-stamp",
-      "status": "ACTIVE"
-    },
-    "reject-illegible-request": {
-      "apiName": "reject-illegible-request",
-      "description": "Reject a job request that contains prohibited operations (:draft, :amend, :sign, :seal, :file-as-agent, :advise) per governor rule G2.",
-      "displayName": "Reject Illegible Request",
-      "operations": [
-        {
-          "objectTypeApiName": "HikyakuJob",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "consentScope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ConsentScope",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currentState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrentState",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "envelopeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EnvelopeId",
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "jobId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JobId",
-          "required": true,
-          "typeClasses": []
-        },
-        "principalDid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PrincipalDid",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.reject-illegible-request",
-      "status": "ACTIVE"
-    },
-    "seal-and-dispatch-envelope": {
-      "apiName": "seal-and-dispatch-envelope",
-      "description": "Seal the envelope containing the principal's documents, capture pre- and post-seal photo hashes, and dispatch via tracked mail.",
-      "displayName": "Seal and Dispatch Envelope",
-      "operations": [
-        {
-          "objectTypeApiName": "HoukaiBukuro",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dispatchTrackingNumber": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DispatchTrackingNumber",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "envelopeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EnvelopeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "postSealPhotoHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PostSealPhotoHash",
-          "required": true,
-          "typeClasses": []
-        },
-        "preSealPhotoHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PreSealPhotoHash",
+          "displayName": "SealDigest",
           "required": true,
           "typeClasses": []
         },
@@ -814,123 +182,1094 @@
           "typeClasses": []
         }
       },
+      "rid": "ri.action.apply-completion-seal",
+      "status": "ACTIVE"
+    },
+    "capture-step-evidence": {
+      "apiName": "capture-step-evidence",
+      "description": "Records evidence (photo hash, receipt, timestamp) for a step; a step cannot transition to completed without evidence being captured.",
+      "displayName": "Capture Step Evidence",
+      "operations": [
+        {
+          "objectTypeApiName": "ShusetsuStep",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "evidenceHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EvidenceHash",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "stepAction": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StepAction",
+          "required": true,
+          "typeClasses": []
+        },
+        "stepIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "StepIndex",
+          "required": true,
+          "typeClasses": []
+        },
+        "stepStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StepStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.capture-step-evidence",
+      "status": "ACTIVE"
+    },
+    "init-hikyaku-job": {
+      "apiName": "init-hikyaku-job",
+      "description": "Creates a new hikyaku job for a legal procedure, validating that the request does not include drafting, amending, signing, or agent-filing actions (G2 boundary).",
+      "displayName": "Initiate Hikyaku Job",
+      "operations": [
+        {
+          "objectTypeApiName": "HikyakuJob",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "jobStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JobStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "principalDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PrincipalDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "procedureType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProcedureType",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalFeeYen": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalFeeYen",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.init-hikyaku-job",
+      "status": "ACTIVE"
+    },
+    "purchase-revenue-stamp": {
+      "apiName": "purchase-revenue-stamp",
+      "description": "Purchases a revenue stamp of the required denomination for a document; the hikyaku affixes but never cancels the stamp.",
+      "displayName": "Purchase Revenue Stamp",
+      "operations": [
+        {
+          "objectTypeApiName": "ShoukyoShoumei",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "affixedToDocument": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AffixedToDocument",
+          "required": false,
+          "typeClasses": []
+        },
+        "cancelledByPrincipal": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CancelledByPrincipal",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "purchasedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PurchasedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stampAmountYen": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StampAmountYen",
+          "required": true,
+          "typeClasses": []
+        },
+        "stampSerial": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StampSerial",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.purchase-revenue-stamp",
+      "status": "ACTIVE"
+    },
+    "reject-illegible-request": {
+      "apiName": "reject-illegible-request",
+      "description": "Rejects a job request that contains illegible or non-delegable actions per G3 (appearance, signing, notarization) or G4 (electronic-now procedure guidance).",
+      "displayName": "Reject Illegible Request",
+      "operations": [
+        {
+          "objectTypeApiName": "HikyakuJob",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "jobStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JobStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "principalDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PrincipalDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "procedureType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProcedureType",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalFeeYen": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalFeeYen",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.reject-illegible-request",
+      "status": "ACTIVE"
+    },
+    "seal-and-dispatch-envelope": {
+      "apiName": "seal-and-dispatch-envelope",
+      "description": "Seals the envelope containing documents, records pre- and post-seal hashes, and dispatches via traceable postal service.",
+      "displayName": "Seal and Dispatch Envelope",
+      "operations": [
+        {
+          "objectTypeApiName": "HoukaiBukuro",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dispatchMethod": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DispatchMethod",
+          "required": false,
+          "typeClasses": []
+        },
+        "dispatchedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DispatchedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sealHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SealHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "sealedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SealedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "trackingNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrackingNumber",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
       "rid": "ri.action.seal-and-dispatch-envelope",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hikyaku under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "HikyakuJob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -947,20 +1286,29 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "receipts",
+          "apiName": "completionSeals",
           "cardinality": "MANY",
-          "displayName": "receipts",
-          "linkTypeRid": "ri.HikyakuJob.job-produces-receipt.ShoukyoShoumei",
-          "objectTypeApiName": "ShoukyoShoumei",
+          "displayName": "completionSeals",
+          "linkTypeRid": "ri.HikyakuJob.job-sealed-by-completion.Shuuryouin",
+          "objectTypeApiName": "Shuuryouin",
           "status": "ACTIVE"
         },
         {
-          "apiName": "dispatchedEnvelope",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "dispatchedEnvelope",
-          "foreignKeyPropertyApiName": "envelopeId",
-          "linkTypeRid": "ri.HoukaiBukuro.envelope-dispatched-via-job.HikyakuJob",
-          "objectTypeApiName": "HoukaiBukuro",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hikyaku-shusetsu-to-repository-anchor.HikyakuJob",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hikyaku-shusetsu-to-canonical-parent.HikyakuJob",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -968,7 +1316,7 @@
         "aliases": [],
         "apiName": "HikyakuJob",
         "datasources": [],
-        "description": "A single messenger engagement that chains together document logistics steps under a principal's consent, governed by the G1–G8 governor rules.",
+        "description": "A messenger job representing a single legal procedure execution from stamp purchase through dispatch, governed by the step state machine.",
         "displayName": "Hikyaku Job",
         "icon": {
           "color": "#2D72D2",
@@ -976,14 +1324,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "jobId",
+        "primaryKey": "entityId",
         "properties": {
-          "consentScope": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConsentScope",
-            "rid": "ri.HikyakuJob.consentScope",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HikyakuJob.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.HikyakuJob.completedAt",
             "status": {
               "type": "active"
             },
@@ -1002,18 +1362,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CurrentState",
-            "rid": "ri.HikyakuJob.currentState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1026,12 +1374,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "envelopeId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EnvelopeId",
-            "rid": "ri.HikyakuJob.envelopeId",
+            "displayName": "EntityId",
+            "rid": "ri.HikyakuJob.entityId",
             "status": {
               "type": "active"
             },
@@ -1062,12 +1410,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "jobStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.HikyakuJob.jobId",
+            "displayName": "JobStatus",
+            "rid": "ri.HikyakuJob.jobStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HikyakuJob.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1080,6 +1440,42 @@
             },
             "displayName": "PrincipalDid",
             "rid": "ri.HikyakuJob.principalDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "procedureType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProcedureType",
+            "rid": "ri.HikyakuJob.procedureType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HikyakuJob.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalFeeYen": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalFeeYen",
+            "rid": "ri.HikyakuJob.totalFeeYen",
             "status": {
               "type": "active"
             },
@@ -1113,14 +1509,14 @@
         },
         "rid": "ri.HikyakuJob",
         "status": "ACTIVE",
-        "titleProperty": "jobId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HoukaiBukuro": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1129,19 +1525,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "documents",
-          "cardinality": "MANY",
-          "displayName": "documents",
-          "linkTypeRid": "ri.HoukaiBukuro.envelope-contains-document.ShusetsuBunsho",
+          "apiName": "containedDocuments",
+          "cardinality": "ONE",
+          "displayName": "containedDocuments",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShusetsuBunsho.document-sealed-in-envelope.HoukaiBukuro",
           "objectTypeApiName": "ShusetsuBunsho",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "dispatchJobs",
-          "cardinality": "MANY",
-          "displayName": "dispatchJobs",
-          "linkTypeRid": "ri.HoukaiBukuro.envelope-dispatched-via-job.HikyakuJob",
-          "objectTypeApiName": "HikyakuJob",
           "status": "ACTIVE"
         }
       ],
@@ -1149,16 +1538,28 @@
         "aliases": [],
         "apiName": "HoukaiBukuro",
         "datasources": [],
-        "description": "A sealed envelope containing the principal's documents, with photo-hash evidence captured before and after sealing.",
-        "displayName": "Houkai Bukuro (Sealed Envelope)",
+        "description": "A sealed envelope (houkai buukuro) containing documents prepared for dispatch by the hikyaku.",
+        "displayName": "Houkai Bukuro",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "envelopeId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HoukaiBukuro.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1171,12 +1572,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dispatchTrackingNumber": {
+          "dispatchMethod": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DispatchTrackingNumber",
-            "rid": "ri.HoukaiBukuro.dispatchTrackingNumber",
+            "displayName": "DispatchMethod",
+            "rid": "ri.HoukaiBukuro.dispatchMethod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dispatchedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DispatchedAt",
+            "rid": "ri.HoukaiBukuro.dispatchedAt",
             "status": {
               "type": "active"
             },
@@ -1195,12 +1608,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "envelopeId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EnvelopeId",
-            "rid": "ri.HoukaiBukuro.envelopeId",
+            "displayName": "EntityId",
+            "rid": "ri.HoukaiBukuro.entityId",
             "status": {
               "type": "active"
             },
@@ -1231,24 +1644,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postSealPhotoHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostSealPhotoHash",
-            "rid": "ri.HoukaiBukuro.postSealPhotoHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HoukaiBukuro.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "preSealPhotoHash": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PreSealPhotoHash",
-            "rid": "ri.HoukaiBukuro.preSealPhotoHash",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HoukaiBukuro.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sealHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SealHash",
+            "rid": "ri.HoukaiBukuro.sealHash",
             "status": {
               "type": "active"
             },
@@ -1261,6 +1686,18 @@
             },
             "displayName": "SealedAt",
             "rid": "ri.HoukaiBukuro.sealedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trackingNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrackingNumber",
+            "rid": "ri.HoukaiBukuro.trackingNumber",
             "status": {
               "type": "active"
             },
@@ -1294,14 +1731,14 @@
         },
         "rid": "ri.HoukaiBukuro",
         "status": "ACTIVE",
-        "titleProperty": "envelopeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShoukyoShoumei": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1310,12 +1747,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingJob",
+          "apiName": "requiredByDocument",
           "cardinality": "ONE",
-          "displayName": "producingJob",
-          "foreignKeyPropertyApiName": "jobId",
-          "linkTypeRid": "ri.HikyakuJob.job-produces-receipt.ShoukyoShoumei",
-          "objectTypeApiName": "HikyakuJob",
+          "displayName": "requiredByDocument",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShusetsuBunsho.document-requires-stamp.ShoukyoShoumei",
+          "objectTypeApiName": "ShusetsuBunsho",
           "status": "ACTIVE"
         }
       ],
@@ -1323,16 +1760,52 @@
         "aliases": [],
         "apiName": "ShoukyoShoumei",
         "datasources": [],
-        "description": "A receipt or proof of delivery retained by the messenger as evidence that the document was successfully dispatched and received.",
-        "displayName": "Shoukyo Shoumei (Receipt Proof)",
+        "description": "A revenue stamp (shoukyo shoumei) purchased by the hikyaku for affixing to documents; the hikyaku never cancels the stamp itself.",
+        "displayName": "Shoukyo Shoumei",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "receiptId",
+        "primaryKey": "entityId",
         "properties": {
+          "affixedToDocument": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AffixedToDocument",
+            "rid": "ri.ShoukyoShoumei.affixedToDocument",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cancelledByPrincipal": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CancelledByPrincipal",
+            "rid": "ri.ShoukyoShoumei.cancelledByPrincipal",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShoukyoShoumei.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1345,24 +1818,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deliveryConfirmed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "DeliveryConfirmed",
-            "rid": "ri.ShoukyoShoumei.deliveryConfirmed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ShoukyoShoumei.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ShoukyoShoumei.entityId",
             "status": {
               "type": "active"
             },
@@ -1393,48 +1866,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.ShoukyoShoumei.jobId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShoukyoShoumei.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiptHash": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReceiptHash",
-            "rid": "ri.ShoukyoShoumei.receiptHash",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "receiptId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReceiptId",
-            "rid": "ri.ShoukyoShoumei.receiptId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "receivedAt": {
+          "purchasedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReceivedAt",
-            "rid": "ri.ShoukyoShoumei.receivedAt",
+            "displayName": "PurchasedAt",
+            "rid": "ri.ShoukyoShoumei.purchasedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShoukyoShoumei.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stampAmountYen": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StampAmountYen",
+            "rid": "ri.ShoukyoShoumei.stampAmountYen",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stampSerial": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StampSerial",
+            "rid": "ri.ShoukyoShoumei.stampSerial",
             "status": {
               "type": "active"
             },
@@ -1468,14 +1953,14 @@
         },
         "rid": "ri.ShoukyoShoumei",
         "status": "ACTIVE",
-        "titleProperty": "receiptId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShusetsuBunsho": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1484,11 +1969,27 @@
       },
       "linkTypes": [
         {
-          "apiName": "containingEnvelope",
+          "apiName": "sourceStep",
           "cardinality": "ONE",
-          "displayName": "containingEnvelope",
-          "foreignKeyPropertyApiName": "envelopeId",
-          "linkTypeRid": "ri.HoukaiBukuro.envelope-contains-document.ShusetsuBunsho",
+          "displayName": "sourceStep",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ShusetsuStep.step-targets-document.ShusetsuBunsho",
+          "objectTypeApiName": "ShusetsuStep",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "affixedStamps",
+          "cardinality": "MANY",
+          "displayName": "affixedStamps",
+          "linkTypeRid": "ri.ShusetsuBunsho.document-requires-stamp.ShoukyoShoumei",
+          "objectTypeApiName": "ShoukyoShoumei",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "envelopes",
+          "cardinality": "MANY",
+          "displayName": "envelopes",
+          "linkTypeRid": "ri.ShusetsuBunsho.document-sealed-in-envelope.HoukaiBukuro",
           "objectTypeApiName": "HoukaiBukuro",
           "status": "ACTIVE"
         }
@@ -1497,46 +1998,34 @@
         "aliases": [],
         "apiName": "ShusetsuBunsho",
         "datasources": [],
-        "description": "A physical document belonging to the principal that the messenger transports. The messenger never drafts, amends, signs, or seals this document.",
-        "displayName": "Shusetsu Bunsho (Document)",
+        "description": "A legal document (bunsho) that the hikyaku is responsible for handling — purchasing stamps for, sealing, and dispatching, but never drafting, amending, or signing.",
+        "displayName": "Shusetsu Bunsho",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "documentId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShusetsuBunsho.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ShusetsuBunsho.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "delegable": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Delegable",
-            "rid": "ri.ShusetsuBunsho.delegable",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "documentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DocumentId",
-            "rid": "ri.ShusetsuBunsho.documentId",
             "status": {
               "type": "active"
             },
@@ -1567,12 +2056,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "envelopeId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EnvelopeId",
-            "rid": "ri.ShusetsuBunsho.envelopeId",
+            "displayName": "EntityId",
+            "rid": "ri.ShusetsuBunsho.entityId",
             "status": {
               "type": "active"
             },
@@ -1603,24 +2092,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresPrincipalCancellation": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RequiresPrincipalCancellation",
-            "rid": "ri.ShusetsuBunsho.requiresPrincipalCancellation",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShusetsuBunsho.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiresStamp": {
+          "originalSealed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "RequiresStamp",
-            "rid": "ri.ShusetsuBunsho.requiresStamp",
+            "displayName": "OriginalSealed",
+            "rid": "ri.ShusetsuBunsho.originalSealed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postSealHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostSealHash",
+            "rid": "ri.ShusetsuBunsho.postSealHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "preSealHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PreSealHash",
+            "rid": "ri.ShusetsuBunsho.preSealHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShusetsuBunsho.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stampAmountYen": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StampAmountYen",
+            "rid": "ri.ShusetsuBunsho.stampAmountYen",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stampRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "StampRequired",
+            "rid": "ri.ShusetsuBunsho.stampRequired",
             "status": {
               "type": "active"
             },
@@ -1654,14 +2203,14 @@
         },
         "rid": "ri.ShusetsuBunsho",
         "status": "ACTIVE",
-        "titleProperty": "documentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ShusetsuStep": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1673,17 +2222,17 @@
           "apiName": "parentJob",
           "cardinality": "ONE",
           "displayName": "parentJob",
-          "foreignKeyPropertyApiName": "jobId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.HikyakuJob.job-contains-step.ShusetsuStep",
           "objectTypeApiName": "HikyakuJob",
           "status": "ACTIVE"
         },
         {
-          "apiName": "stampsUsed",
+          "apiName": "targetDocuments",
           "cardinality": "MANY",
-          "displayName": "stampsUsed",
-          "linkTypeRid": "ri.ShusetsuStep.step-uses-stamp.Shuuryouin",
-          "objectTypeApiName": "Shuuryouin",
+          "displayName": "targetDocuments",
+          "linkTypeRid": "ri.ShusetsuStep.step-targets-document.ShusetsuBunsho",
+          "objectTypeApiName": "ShusetsuBunsho",
           "status": "ACTIVE"
         }
       ],
@@ -1691,7 +2240,7 @@
         "aliases": [],
         "apiName": "ShusetsuStep",
         "datasources": [],
-        "description": "A single step in the messenger workflow (buy stamp, affix, seal, dispatch, retain receipt). Each step requires evidence before it can be marked complete.",
+        "description": "A single step in the hikyaku procedure state machine; no step is considered complete without captured evidence.",
         "displayName": "Shusetsu Step",
         "icon": {
           "color": "#2D72D2",
@@ -1699,8 +2248,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "stepId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShusetsuStep.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1737,12 +2298,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evidenceCaptured": {
+          "entityId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "EvidenceCaptured",
-            "rid": "ri.ShusetsuStep.evidenceCaptured",
+            "displayName": "EntityId",
+            "rid": "ri.ShusetsuStep.entityId",
             "status": {
               "type": "active"
             },
@@ -1785,48 +2346,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.ShusetsuStep.jobId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShusetsuStep.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "orderIndex": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShusetsuStep.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.ShusetsuStep.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stepAction": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StepAction",
+            "rid": "ri.ShusetsuStep.stepAction",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stepIndex": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "OrderIndex",
-            "rid": "ri.ShusetsuStep.orderIndex",
+            "displayName": "StepIndex",
+            "rid": "ri.ShusetsuStep.stepIndex",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stepId": {
+          "stepStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StepId",
-            "rid": "ri.ShusetsuStep.stepId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stepKind": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StepKind",
-            "rid": "ri.ShusetsuStep.stepKind",
+            "displayName": "StepStatus",
+            "rid": "ri.ShusetsuStep.stepStatus",
             "status": {
               "type": "active"
             },
@@ -1860,14 +2445,14 @@
         },
         "rid": "ri.ShusetsuStep",
         "status": "ACTIVE",
-        "titleProperty": "stepId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "Shuuryouin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1876,12 +2461,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "consumingStep",
+          "apiName": "sealedJob",
           "cardinality": "ONE",
-          "displayName": "consumingStep",
-          "foreignKeyPropertyApiName": "stepId",
-          "linkTypeRid": "ri.ShusetsuStep.step-uses-stamp.Shuuryouin",
-          "objectTypeApiName": "ShusetsuStep",
+          "displayName": "sealedJob",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HikyakuJob.job-sealed-by-completion.Shuuryouin",
+          "objectTypeApiName": "HikyakuJob",
           "status": "ACTIVE"
         }
       ],
@@ -1889,34 +2474,34 @@
         "aliases": [],
         "apiName": "Shuuryouin",
         "datasources": [],
-        "description": "A revenue stamp (収入印紙) purchased by the messenger for affixing to taxable documents. The messenger never cancels the stamp.",
-        "displayName": "Shuuryouin (Revenue Stamp)",
+        "description": "A completion seal (shuuryouin) applied by the governor to mark a job as fully executed with all evidence preserved.",
+        "displayName": "Shuuryouin",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "stampId",
+        "primaryKey": "entityId",
         "properties": {
-          "affixedToDocumentId": {
+          "allStepsVerified": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "AffixedToDocumentId",
-            "rid": "ri.Shuuryouin.affixedToDocumentId",
+            "displayName": "AllStepsVerified",
+            "rid": "ri.Shuuryouin.allStepsVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cancelledByPrincipal": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "CancelledByPrincipal",
-            "rid": "ri.Shuuryouin.cancelledByPrincipal",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Shuuryouin.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1935,24 +2520,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "denomination": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Denomination",
-            "rid": "ri.Shuuryouin.denomination",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.Shuuryouin.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Shuuryouin.entityId",
             "status": {
               "type": "active"
             },
@@ -1983,36 +2568,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "purchasedAt": {
+          "governorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernorId",
+            "rid": "ri.Shuuryouin.governorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Shuuryouin.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Shuuryouin.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sealDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SealDigest",
+            "rid": "ri.Shuuryouin.sealDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sealedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PurchasedAt",
-            "rid": "ri.Shuuryouin.purchasedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stampId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StampId",
-            "rid": "ri.Shuuryouin.stampId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stepId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StepId",
-            "rid": "ri.Shuuryouin.stepId",
+            "displayName": "SealedAt",
+            "rid": "ri.Shuuryouin.sealedAt",
             "status": {
               "type": "active"
             },
@@ -2046,57 +2655,179 @@
         },
         "rid": "ri.Shuuryouin",
         "status": "ACTIVE",
-        "titleProperty": "stampId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hikyakuShusetsuGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hikyakuShusetsuGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hikyaku-shusetsu-to-repository-anchor.HikyakuJob",
+          "objectTypeApiName": "HikyakuJob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hikyakuShusetsuDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hikyakuShusetsuDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hikyaku-shusetsu-to-canonical-parent.HikyakuJob",
+          "objectTypeApiName": "HikyakuJob",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHikyaku",
-    "description": "Ontology for the hikyaku (messenger) layer that performs physical document logistics — purchasing revenue stamps, affixing envelopes, sealing, and dispatching via tracked mail — while enforcing the bo",
+    "description": "Ontology for the hikyaku (messenger) layer that purchases revenue stamps, seals envelopes, and dispatches legal documents step-by-step with evidence preservation, governed by Kotoba S-form invariants.",
     "displayName": "Hikyaku Shusetsu Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hikyaku-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
